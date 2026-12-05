@@ -2,12 +2,25 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project state
+## Project
 
-This repo is the website for **Bengali Adda · বাঙালি আড্ডা (Bengali Welfare Society)**, a community organization. Right now it holds only the design system. There is no application code, build tooling, package manager, linter or test suite yet, so there are no build, lint or test commands. When a stack is chosen, add its commands here.
+This repo is the website for **Bengali Adda · বাঙালি আড্ডা (Bengali Welfare Society Lucknow)**, a community organization. It is a sample static site built with Next.js (App Router, TypeScript, plain CSS, no Tailwind). There is no test suite.
 
-- `DESIGN.md` is the source of truth for the visual design: tokens, typography, motifs, layout, components, accessibility and voice. Read it before building or styling any page.
-- `brand/logo.jpg` is the logo and the brand source: every color in `DESIGN.md` was sampled from it. Its gold background is baked in, so there is no transparent version yet.
+```sh
+npm run dev     # dev server at http://localhost:3000
+npm run build   # production build; every route is prerendered as static
+npm run lint    # ESLint (flat config, eslint-config-next); Next 16 has no `next lint`
+npm run start   # serve the production build
+```
+
+## Architecture
+
+- **Content lives in `content/site.ts`**, not in the pages. All copy comes from `community/What is Bangali Adda.pdf` and `community/RULES_AND_REGULATIONS.md`. The site uses the spelling "Bengali Adda" everywhere, even where the source docs say "Bangali". `contact` in that file holds **placeholder** details (`placeholder: true` shows a warning on the site), because the docs give no real contact details.
+- **Pages** are in `app/` (`/`, `/about`, `/events`, `/community-work`, `/guidelines`, `/join`), and each one maps data from `content/site.ts` to shared components. `app/layout.tsx` loads the four fonts through `next/font/google` as CSS variables (`--f-playfair`, `--f-serif-bn`, `--f-hind`, `--f-hind-bn`) and renders `Header` and `Footer`.
+- **Styling** is all in `app/globals.css`: the DESIGN.md tokens, the dark mode role swap (`prefers-color-scheme`) and every component class. Festive accents reach a card through a `--accent` CSS variable set inline (`accentVar()` in `components/EventCard.tsx`).
+- **Ornaments** (mandala, alpana divider, five-dancers divider, flourish, petal scallop) are inline SVG or CSS masks in `components/Mandala.tsx` and `components/Dividers.tsx`, always marked `aria-hidden`. `components/Header.tsx` is the only client component, because it runs the mobile drawer.
+- **Favicon:** `app/icon.jpg` and `app/apple-icon.jpg` (Next.js file conventions) and `public/logo.jpg` are copies of `brand/logo.jpg`. If the logo changes, recopy all three.
+- `DESIGN.md` is the source of truth for the visual design. Read it before building or styling any page. `brand/logo.jpg` is the brand source that every color was sampled from, and its gold background is baked in.
 - The license is the Unlicense (public domain).
 
 ## Design rules that are easy to get wrong
