@@ -4,6 +4,7 @@ import { Hind, Hind_Siliguri, Noto_Serif_Bengali, Playfair_Display } from "next/
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 import "./globals.css";
 
 const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], variable: "--f-playfair", display: "swap" });
@@ -12,11 +13,13 @@ const hind = Hind({ subsets: ["latin"], weight: ["400", "500", "600"], variable:
 const hindBn = Hind_Siliguri({ subsets: ["bengali"], weight: ["400", "500", "600"], variable: "--f-hind-bn", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: `${site.name} · ${site.nameBn} | ${site.org}`,
     template: `%s | ${site.name}`,
   },
-  description: `${site.name} brings together ${site.families} Bengali families in ${site.city} through culture, festivals, friendship and community support.`,
+  applicationName: site.name,
+  ...pageMetadata({ path: "/" }),
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

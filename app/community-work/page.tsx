@@ -4,8 +4,14 @@ import { AlpanaDivider } from "@/components/Dividers";
 import { PageHead } from "@/components/PageHead";
 import { SectionHeading } from "@/components/SectionHeading";
 import { education, humanitarian, welfare } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Community Work" };
+export const metadata: Metadata = pageMetadata({
+  title: "Community Work",
+  description:
+    "Beyond celebrations, Bengali Adda preserves Bengali language and literature and is a dependable support system for families in Lucknow.",
+  path: "/community-work",
+});
 
 export default function CommunityWorkPage() {
   return (

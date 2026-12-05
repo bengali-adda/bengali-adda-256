@@ -5,8 +5,14 @@ import { EventCard } from "@/components/EventCard";
 import { PageHead } from "@/components/PageHead";
 import { SectionHeading } from "@/components/SectionHeading";
 import { bongFest, culture, gatherings, tours } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Events" };
+export const metadata: Metadata = pageMetadata({
+  title: "Events",
+  description:
+    "Bong Fest, Durga Puja, cultural programmes, gatherings and group tours: five years of Bengali Adda events in Lucknow.",
+  path: "/events",
+});
 
 export default function EventsPage() {
   const fest = bongFest.latest;

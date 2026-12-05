@@ -4,8 +4,14 @@ import { DancersDivider } from "@/components/Dividers";
 import { PageHead } from "@/components/PageHead";
 import { SectionHeading } from "@/components/SectionHeading";
 import { audiences, contact, site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Join Us" };
+export const metadata: Metadata = pageMetadata({
+  title: "Join Us",
+  description:
+    "Wherever a Bengali may be in Lucknow, there is a community they can turn to. Find out how to join Bengali Adda.",
+  path: "/join",
+});
 
 export default function JoinPage() {
   return (
