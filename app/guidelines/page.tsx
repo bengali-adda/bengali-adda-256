@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
 import { rules } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Community Guidelines" };
+export const metadata: Metadata = pageMetadata({
+  title: "Community Guidelines",
+  description:
+    "A few simple rules that keep the Bengali Adda WhatsApp group warm, useful and clutter-free.",
+  path: "/guidelines",
+});
 
 export default function GuidelinesPage() {
   return (

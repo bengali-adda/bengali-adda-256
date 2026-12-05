@@ -11,6 +11,10 @@ export const site = {
   city: "Lucknow",
   families: "850+",
   logoAlt: "Bengali Adda (বাঙালি আড্ডা) Bengali Welfare Society logo",
+  // Production URL, used for canonical and Open Graph links.
+  url: "https://bengali-adda.vercel.app",
+  description:
+    "Bengali Adda brings together 850+ Bengali families in Lucknow through culture, festivals, friendship and community support.",
 };
 
 export const nav = [

@@ -4,8 +4,14 @@ import { AlpanaDivider, DancersDivider } from "@/components/Dividers";
 import { PageHead } from "@/components/PageHead";
 import { SectionHeading } from "@/components/SectionHeading";
 import { about, site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Our Journey" };
+export const metadata: Metadata = pageMetadata({
+  title: "Our Journey",
+  description:
+    "From a simple Facebook post to a family of more than 850 Bengali families in Lucknow: the story of Bengali Adda.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
